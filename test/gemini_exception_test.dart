@@ -23,4 +23,13 @@ void main() {
     expect(GeminiException.fromStatus(403).message, contains('403'));
     expect(GeminiException.fromStatus(400).message, contains('400'));
   });
+
+  test('400 з причиною API_KEY_INVALID — це проблема з ключем', () {
+    const body =
+        '{"error":{"code":400,"status":"INVALID_ARGUMENT",'
+        '"details":[{"reason":"API_KEY_INVALID"}]}}';
+    final error = GeminiException.fromStatus(400, body);
+    expect(error.kind, GeminiErrorKind.invalidKey);
+    expect(error.message, contains('ключ'));
+  });
 }

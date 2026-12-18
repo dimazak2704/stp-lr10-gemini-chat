@@ -18,6 +18,9 @@ class GeminiException implements Exception {
   /// Перетворює HTTP-код відповіді на тип помилки.
   factory GeminiException.fromStatus(int statusCode, [String? details]) {
     final kind = switch (statusCode) {
+      // Неправильний ключ Gemini повертає як 400 з причиною API_KEY_INVALID.
+      400 when details?.contains('API_KEY_INVALID') ?? false =>
+        GeminiErrorKind.invalidKey,
       400 => GeminiErrorKind.badRequest,
       401 || 403 => GeminiErrorKind.invalidKey,
       429 => GeminiErrorKind.rateLimit,
